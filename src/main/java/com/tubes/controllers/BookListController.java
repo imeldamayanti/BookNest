@@ -4,7 +4,9 @@ import java.util.Collections;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
@@ -14,8 +16,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 
 import com.tubes.entity.Book;
 import com.tubes.entity.User;
@@ -144,7 +144,14 @@ public class BookListController {
 
     @GetMapping("/book/delete/{id}")
     public String deleteBook(@PathVariable Long id) {
-        bookRepository.deleteById(id);
+        // Fetch the book by its ID
+        Book book = bookRepository.findById(id).orElse(null);
+        if (book == null) {
+            return "redirect:/mybooks";  // Redirect back to My Books page if book is not found
+        }
+
+        book.clearUser();
+        bookRepository.save(book);
         return "redirect:/mybooks";  // Redirect back to the My Books page after deletion
     }
 
@@ -165,8 +172,9 @@ public class BookListController {
         }
 
         // Remove the book from the user's booklist
-        user.getBookList().remove(book);
-        userRepository.save(user);
+
+        book.clearUser();
+        bookRepository.save(book);
 
         // Redirect back to the book detail page
         return "redirect:/bookdetail/" + id;

@@ -145,6 +145,10 @@ public class Book {
         this.cover = cover;
     }
 
+    public void clearUser(){
+        this.user = null;
+    }
+
     // toString for debugging purposes
     @Override
     public String toString() {
