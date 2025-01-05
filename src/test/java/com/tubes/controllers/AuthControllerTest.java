@@ -21,6 +21,7 @@ public class AuthControllerTest {
 
     @MockBean
     private UserService userService;
+    
 
     @Test
     void shouldReturnBadRequestIfEmailExists() throws Exception {
