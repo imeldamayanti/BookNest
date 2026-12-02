@@ -38,3 +38,7 @@ Documents and Settings/
 PerfLogs/
 
 !src/main/resources/application.properties
+
+### Secrets ###
+.env
+.env.*
